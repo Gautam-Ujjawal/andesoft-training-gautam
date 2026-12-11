@@ -1,3 +1,4 @@
+
 @model CSharpBasics.Models.TaxInput
 
 @{
@@ -27,4 +28,11 @@
 @if (ViewBag.Tax != null)
 {
     <h3>Tax Amount: @ViewBag.Tax.ToString("C2")</h3>
+
+    <h4>Breakdown</h4>
+    <ul>
+        <li>Amount: @Model.Amount</li>
+        <li>Tax Rate: @Model.Rate%</li>
+        <li>Tax: @ViewBag.Tax</li>
+    </ul>
 }
