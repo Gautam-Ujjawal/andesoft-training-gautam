@@ -1,0 +1,7 @@
+Environment Verification
+
+PS C:\Users\ADMIN\Desktop\andesoft-training-gautam> dotnet --version
+9.0.312
+
+PS C:\Users\ADMIN\Desktop\andesoft-training-gautam> git --version
+git version 2.56.1.windows.2
