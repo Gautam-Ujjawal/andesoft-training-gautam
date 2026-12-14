@@ -1,0 +1,90 @@
+﻿@using StudentGrades.Models
+@using StudentGrades.Models.Student
+@model Student
+
+@{
+    ViewData["Title"] = "Student Grades";
+
+    var students = ViewBag.Students as List<Student>;
+    var topThree = ViewBag.TopThree as List<Student>;
+}
+
+<h2>Student Grades</h2>
+
+<h3>All Students</h3>
+
+@if (students != null && students.Any())
+{
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Marks</th>
+                <th>Average</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var student in students)
+            {
+                <tr>
+                    <td>@student.Id</td>
+                    <td>@student.Name</td>
+                    <td>@string.Join(", ", student.Marks)</td>
+                    <td>@student.Average.ToString("F2")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <p>No students available.</p>
+}
+
+<hr />
+
+<h3>Record a Mark</h3>
+
+<form asp-controller="Students" asp-action="AddMark" method="post">
+
+    <div asp-validation-summary="All" class="text-danger"></div>
+
+    <div class="mb-3">
+        <label>Student</label>
+        <select name="studentId" class="form-control">
+            @foreach (var student in students)
+            {
+                <option value="@student.Id">@student.Name</option>
+            }
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label>Mark</label>
+        <input type="number" name="mark" class="form-control" required />
+    </div>
+
+    <button type="submit" class="btn btn-primary">Add Mark</button>
+
+</form>
+
+<hr />
+
+<h3>Top Three Students</h3>
+
+@if (topThree != null && topThree.Any())
+{
+    <ol>
+        @foreach (var student in topThree)
+        {
+            <li>
+                @student.Name - @student.Average.ToString("F2")
+            </li>
+        }
+    </ol>
+}
+else
+{
+    <p>No students available.</p>
+}
