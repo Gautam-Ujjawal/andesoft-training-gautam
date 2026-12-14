@@ -17,7 +17,7 @@ namespace TempConverter.Controllers
         public IActionResult CelsiusToFahrenheit(TemperatureInput input)
         {
             ModelState.Remove("Fahrenheit");
-
+            
             if (!ModelState.IsValid)
             {
                 return View("Index", input);
