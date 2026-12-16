@@ -1,0 +1,39 @@
+﻿@model SafeCalculator.Models.CalculatorInput
+
+@{
+    ViewData["Title"] = "Safe Calculator";
+}
+
+<h2>Safe Calculator</h2>
+
+<form asp-controller="Calculator" asp-action="Calculate" method="post">
+
+    <div>
+        <label>First Number</label>
+        <input asp-for="Number1" type="number" step="any" />
+        <span asp-validation-for="Number1" style="color:red"></span>
+    </div>
+
+    <br />
+
+    <div>
+        <label>Second Number</label>
+        <input asp-for="Number2" type="number" step="any" />
+        <span asp-validation-for="Number2" style="color:red"></span>
+    </div>
+
+    <br />
+
+    <div>
+        <button type="submit" name="operation" value="+">Add (+)</button>
+        <button type="submit" name="operation" value="-">Subtract (-)</button>
+        <button type="submit" name="operation" value="*">Multiply (*)</button>
+        <button type="submit" name="operation" value="/">Divide (/)</button>
+    </div>
+
+</form>
+
+@if (ViewBag.Result != null)
+{
+    <h3>Result: @ViewBag.Result</h3>
+}

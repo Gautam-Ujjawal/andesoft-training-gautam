@@ -1,0 +1,66 @@
+﻿@model List<BankAccounts.Models.Account>
+   
+
+<h2>Bank Account Details</h2>
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["Error"]
+    </div>
+}
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Owner</th>
+            <th>Account Type</th>
+            <th>Balance</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var account in Model)
+        {
+            <tr>
+                <td>@account.Id</td>
+                <td>@account.Owner</td>
+                <td>@account.GetType().Name</td>
+                <td>₹@account.Balance</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+
+<hr />
+
+<h3>Deposit Money</h3>
+
+<form asp-action="Deposit" method="post">
+    <label>Account ID</label>
+    <input type="number" name="accountId" class="form-control" required />
+
+    <label>Amount</label>
+    <input type="number" name="amount" class="form-control" step="0.01" required />
+
+    <br />
+    <button type="submit" class="btn btn-success">Deposit</button>
+</form>
+
+<hr />
+
+<h3>Withdraw Money</h3>
+
+<form asp-action="Withdraw" method="post">
+    <label>Account ID</label>
+    <input type="number" name="accountId" class="form-control" required />
+
+    <label>Amount</label>
+    <input type="number" name="amount" class="form-control" step="0.01" required />
+
+    <br />
+    <button type="submit" class="btn btn-danger">Withdraw</button>
+</form>
+

@@ -2,12 +2,13 @@ using OOPPractice.Models;
 
 var builder = WebApplication.CreateBuilder(args);
 
+// Add services
 builder.Services.AddControllersWithViews();
-
 builder.Services.AddScoped<IAccountService, AccountService>();
 
 var app = builder.Build();
 
+// Configure HTTP request pipeline
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Home/Error");
