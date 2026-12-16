@@ -10,5 +10,16 @@
             
             InterestRate = interestRate;
         }
+
+        public override void Withdraw(decimal amount)
+        {
+            if (amount <= 0)
+                throw new Exception("Amount must be greater than zero");
+
+            if (amount > _balance)
+                throw new Exception("Insufficient balance");
+
+            _balance -= amount;
+        }
     }
 }

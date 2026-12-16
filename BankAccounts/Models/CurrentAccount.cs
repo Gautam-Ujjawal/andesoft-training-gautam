@@ -11,5 +11,16 @@
             OverdraftLimit = overdraftLimit;
         }
 
+        public override void Withdraw(decimal amount)
+        {
+            if (amount <= 0)
+                throw new Exception("Amount must be greater than zero");
+
+            if (amount > _balance + OverdraftLimit)
+                throw new Exception("Overdraft limit exceeded");
+
+            _balance -= amount;
+        }
+
     }
 }
