@@ -1,0 +1,23 @@
+﻿@model List<OOPPractice.Models.Shape>
+
+<h2>Shape Areas</h2>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Shape</th>
+            <th>Area</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var shape in Model)
+        {
+            <tr>
+                <td>@shape.GetType().Name</td>
+                <td>@shape.Area().ToString("F2")</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<h3>Total Area: @Model.Sum(s => s.Area()).ToString("F2")</h3>
