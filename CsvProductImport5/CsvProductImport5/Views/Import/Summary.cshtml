@@ -1,0 +1,35 @@
+﻿@model CsvProductImport5.Models.ImportResult
+
+<h2>Import Summary</h2>
+
+<p>Rows Read: @Model.RowsRead</p>
+<p>Imported: @Model.ImportedProducts.Count</p>
+<p>Rejected: @Model.RejectedRows.Count</p>
+
+<h3>Imported Products</h3>
+
+<table class="table">
+    <tr>
+        <th>Name</th>
+        <th>Price</th>
+        <th>Quantity</th>
+    </tr>
+
+    @foreach (var product in Model.ImportedProducts)
+    {
+        <tr>
+            <td>@product.Name</td>
+            <td>@product.Price</td>
+            <td>@product.Quantity</td>
+        </tr>
+    }
+</table>
+
+<h3>Rejected Rows</h3>
+
+<ul>
+    @foreach (var row in Model.RejectedRows)
+    {
+        <li>@row</li>
+    }
+</ul>

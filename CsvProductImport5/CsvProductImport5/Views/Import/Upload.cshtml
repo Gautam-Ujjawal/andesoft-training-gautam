@@ -1,0 +1,19 @@
+﻿@{
+    ViewData["Title"] = "Upload Products";
+}
+
+<h2>Upload Products CSV</h2>
+
+@if (ViewBag.Message != null)
+{
+    <p style="color:red">@ViewBag.Message</p>
+}
+
+
+<form asp-controller="Import" asp-action="Upload"
+     method="post" enctype="multipart/form-data">
+
+    <input type="file" name="file" accept=".csv"/>
+
+    <button type="submit">Upload CSV</button>
+</form>
