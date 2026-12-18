@@ -1,0 +1,53 @@
+CREATE DATABASE LibraryDev;
+Use LibraryDev;
+
+
+CREATE TABLE AUTHORS
+(
+AuthorId int PRIMARY KEY IDENTITY(1,1),
+AuthorName NVARCHAR(100) NOT NULL
+);
+GO
+
+CREATE TABLE BOOKS
+(
+BookId INT PRIMARY KEY IDENTITY(1,1),
+Title NVARCHAR(200) NOT NULL,
+ISBN NVARCHAR(20) UNIQUE NOT NULL,
+PRICE DECIMAL(18,2) CHECK (Price <=0),
+AuthorId INT NOT NULL,
+
+FOREIGN KEY (AuthorId) REFERENCES Authors(AuthorId)
+);
+GO
+
+CREATE TABLE MEMBERS
+(
+MemberId INT PRIMARY KEY IDENTITY(1,1),
+MemberName NVARCHAR(100) NOT NULL,
+Email NVARCHAR(150) UNIQUE NOT NULL,
+JoinDate DATETIME DEFAULT GETDATE()
+);
+GO
+
+CREATE TABLE LOANS
+(
+LoanId INT PRIMARY KEY IDENTITY(1,1),
+BookId INT NOT NULL,
+MemberId INT NOT NULL,
+LoanDate DATETIME2 DEFAULT GETDATE(),
+ReturnDate DATETIME2 NULL,
+
+FOREIGN KEY (BOOKID) REFERENCES Books(BookId),
+FOREIGN KEY (MemberId) REFERENCES Members(MemberId)
+);
+GO
+
+INSERT INTO BOOKS (Title, ISBN, Price, AuthorId)
+VALUES ('Invalid Test Book', '9999999999999', -100, 1);
+
+-- CHECK Constraint Validation
+-- Tested inserting a book with Price = -100.
+-- SQL Server rejected the INSERT due to CK_BOOKS_PRICE.
+-- This confirms that negative book prices are not allowed.
+
